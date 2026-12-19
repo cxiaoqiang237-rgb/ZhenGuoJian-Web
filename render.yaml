@@ -1,0 +1,18 @@
+# Render 一键部署配置（免费套餐 Free Web Service）
+# 使用方法：将本文件与 Dockerfile、.dockerignore 一并放到你 Fork 的 ZhenGuoJian-Web 仓库根目录
+# 然后在 Render 控制台选择 New -> Blueprint -> 选择该仓库即可。
+services:
+  - type: web
+    name: zhenguojian-web
+    runtime: docker
+    plan: free
+    region: singapore
+    healthCheckPath: /api/bootstrap
+    autoDeploy: true
+    envVars:
+      - key: TZ
+        value: Asia/Shanghai
+      - key: ZGJ_DATA_DIR
+        value: /app/data
+      - key: ZGJ_NO_OPEN
+        value: "1"
